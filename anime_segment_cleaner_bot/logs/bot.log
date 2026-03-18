@@ -1,0 +1,156 @@
+2026-03-18 21:55:29,028 | INFO     | __main__ | Initializing database...
+2026-03-18 21:55:32,738 | INFO     | db | MongoDB connected: mongodb+srv://sakshamranjan7:8wBCaYilCTlgdNV3@cluster0.h184m7m.mongodb.net/?retryWrites=true&w=majority&appName=Cluster0 / anime_cleaner_bot
+2026-03-18 21:55:32,739 | INFO     | __main__ | Starting bot (max concurrent tasks: 10)...
+2026-03-18 21:55:33,023 | INFO     | pyrogram.session.auth | Start creating a new auth key on DC2
+2026-03-18 21:55:33,023 | INFO     | pyrogram.connection.connection | Connecting...
+2026-03-18 21:55:33,137 | INFO     | pyrogram.connection.connection | Connected! Production DC2 - IPv4
+2026-03-18 21:55:34,698 | INFO     | pyrogram.session.auth | Done auth key exchange: DhGenOk
+2026-03-18 21:55:34,698 | INFO     | pyrogram.connection.connection | Disconnected
+2026-03-18 21:55:34,820 | INFO     | pyrogram.connection.connection | Connecting...
+2026-03-18 21:55:34,935 | INFO     | pyrogram.connection.connection | Connected! Production DC2 - IPv4
+2026-03-18 21:55:34,936 | INFO     | pyrogram.session.session | NetworkTask started
+2026-03-18 21:55:35,449 | INFO     | pyrogram.session.session | Session initialized: Layer 158
+2026-03-18 21:55:35,450 | INFO     | pyrogram.session.session | Device: CPython 3.11.14 - Pyrogram 2.0.106
+2026-03-18 21:55:35,450 | INFO     | pyrogram.session.session | System: Linux 6.14.11 (en)
+2026-03-18 21:55:35,450 | INFO     | pyrogram.session.session | Session started
+2026-03-18 21:55:35,451 | INFO     | pyrogram.session.session | PingTask started
+2026-03-18 21:55:35,574 | INFO     | pyrogram.session.session | PingTask stopped
+2026-03-18 21:55:35,575 | INFO     | pyrogram.connection.connection | Disconnected
+2026-03-18 21:55:35,575 | INFO     | pyrogram.session.session | NetworkTask stopped
+2026-03-18 21:55:35,575 | INFO     | pyrogram.session.session | Session stopped
+2026-03-18 21:55:35,585 | INFO     | pyrogram.session.auth | Start creating a new auth key on DC5
+2026-03-18 21:55:35,586 | INFO     | pyrogram.connection.connection | Connecting...
+2026-03-18 21:55:35,798 | INFO     | pyrogram.connection.connection | Connected! Production DC5 - IPv4
+2026-03-18 21:55:37,842 | INFO     | pyrogram.session.auth | Done auth key exchange: DhGenOk
+2026-03-18 21:55:37,843 | INFO     | pyrogram.connection.connection | Disconnected
+2026-03-18 21:55:37,889 | INFO     | pyrogram.connection.connection | Connecting...
+2026-03-18 21:55:38,097 | INFO     | pyrogram.connection.connection | Connected! Production DC5 - IPv4
+2026-03-18 21:55:38,097 | INFO     | pyrogram.session.session | NetworkTask started
+2026-03-18 21:55:38,985 | INFO     | pyrogram.session.session | Session initialized: Layer 158
+2026-03-18 21:55:38,985 | INFO     | pyrogram.session.session | Device: CPython 3.11.14 - Pyrogram 2.0.106
+2026-03-18 21:55:38,985 | INFO     | pyrogram.session.session | System: Linux 6.14.11 (en)
+2026-03-18 21:55:38,985 | INFO     | pyrogram.session.session | Session started
+2026-03-18 21:55:38,985 | INFO     | pyrogram.session.session | PingTask started
+2026-03-18 21:55:39,670 | INFO     | pyrogram.dispatcher | Started 12 HandlerTasks
+2026-03-18 21:55:39,894 | INFO     | __main__ | Bot started as @AnimeYoutubeUploader_Bot (id=7942157225)
+2026-03-18 21:55:39,894 | INFO     | __main__ | Owner ID: 8002803133
+2026-03-18 21:56:28,444 | ERROR    | pyrogram.dispatcher | 'User' object has no attribute 'full_name'
+Traceback (most recent call last):
+  File "/home/runner/workspace/.pythonlibs/lib/python3.11/site-packages/pyrogram/dispatcher.py", line 240, in handler_worker
+    await handler.callback(self.client, *args)
+  File "/home/runner/workspace/anime_segment_cleaner_bot/bot/handlers.py", line 50, in cmd_start
+    await db.upsert_user(user.id, user.username, user.full_name or "")
+                                                 ^^^^^^^^^^^^^^
+AttributeError: 'User' object has no attribute 'full_name'
+2026-03-18 21:56:30,731 | ERROR    | pyrogram.dispatcher | 'User' object has no attribute 'full_name'
+Traceback (most recent call last):
+  File "/home/runner/workspace/.pythonlibs/lib/python3.11/site-packages/pyrogram/dispatcher.py", line 240, in handler_worker
+    await handler.callback(self.client, *args)
+  File "/home/runner/workspace/anime_segment_cleaner_bot/bot/handlers.py", line 50, in cmd_start
+    await db.upsert_user(user.id, user.username, user.full_name or "")
+                                                 ^^^^^^^^^^^^^^
+AttributeError: 'User' object has no attribute 'full_name'
+2026-03-18 21:56:31,256 | ERROR    | pyrogram.dispatcher | 'User' object has no attribute 'full_name'
+Traceback (most recent call last):
+  File "/home/runner/workspace/.pythonlibs/lib/python3.11/site-packages/pyrogram/dispatcher.py", line 240, in handler_worker
+    await handler.callback(self.client, *args)
+  File "/home/runner/workspace/anime_segment_cleaner_bot/bot/handlers.py", line 50, in cmd_start
+    await db.upsert_user(user.id, user.username, user.full_name or "")
+                                                 ^^^^^^^^^^^^^^
+AttributeError: 'User' object has no attribute 'full_name'
+2026-03-18 21:56:37,435 | ERROR    | pyrogram.dispatcher | 'User' object has no attribute 'full_name'
+Traceback (most recent call last):
+  File "/home/runner/workspace/.pythonlibs/lib/python3.11/site-packages/pyrogram/dispatcher.py", line 240, in handler_worker
+    await handler.callback(self.client, *args)
+  File "/home/runner/workspace/anime_segment_cleaner_bot/bot/handlers.py", line 158, in on_video
+    await db.upsert_user(user.id, user.username, user.full_name or "")
+                                                 ^^^^^^^^^^^^^^
+AttributeError: 'User' object has no attribute 'full_name'
+2026-03-18 21:57:28,085 | INFO     | __main__ | Initializing database...
+2026-03-18 21:57:31,820 | INFO     | db | MongoDB connected: mongodb+srv://sakshamranjan7:8wBCaYilCTlgdNV3@cluster0.h184m7m.mongodb.net/?retryWrites=true&w=majority&appName=Cluster0 / anime_cleaner_bot
+2026-03-18 21:57:31,821 | INFO     | __main__ | Starting bot (max concurrent tasks: 10)...
+2026-03-18 21:57:32,058 | INFO     | pyrogram.connection.connection | Connecting...
+2026-03-18 21:57:32,264 | INFO     | pyrogram.connection.connection | Connected! Production DC5 - IPv4
+2026-03-18 21:57:32,265 | INFO     | pyrogram.session.session | NetworkTask started
+2026-03-18 21:57:33,148 | INFO     | pyrogram.session.session | Session initialized: Layer 158
+2026-03-18 21:57:33,148 | INFO     | pyrogram.session.session | Device: CPython 3.11.14 - Pyrogram 2.0.106
+2026-03-18 21:57:33,148 | INFO     | pyrogram.session.session | System: Linux 6.14.11 (en)
+2026-03-18 21:57:33,148 | INFO     | pyrogram.session.session | Session started
+2026-03-18 21:57:33,149 | INFO     | pyrogram.session.session | PingTask started
+2026-03-18 21:57:33,584 | INFO     | pyrogram.dispatcher | Started 12 HandlerTasks
+2026-03-18 21:57:33,805 | INFO     | __main__ | Bot started as @AnimeYoutubeUploader_Bot (id=7942157225)
+2026-03-18 21:57:33,805 | INFO     | __main__ | Owner ID: 8002803133
+2026-03-18 21:57:53,679 | INFO     | bot.handlers | New job 69bb1fe127d8527f847e886e created for user 8002803133
+2026-03-18 22:04:47,343 | INFO     | pyrogram.connection.connection | Connecting...
+2026-03-18 22:04:47,555 | INFO     | pyrogram.connection.connection | Connected! Production DC5 (media) - IPv4
+2026-03-18 22:04:47,555 | INFO     | pyrogram.session.session | NetworkTask started
+2026-03-18 22:04:48,462 | INFO     | pyrogram.session.session | Session initialized: Layer 158
+2026-03-18 22:04:48,462 | INFO     | pyrogram.session.session | Device: CPython 3.11.14 - Pyrogram 2.0.106
+2026-03-18 22:04:48,462 | INFO     | pyrogram.session.session | System: Linux 6.14.11 (en)
+2026-03-18 22:04:48,463 | INFO     | pyrogram.session.session | Session started
+2026-03-18 22:04:48,464 | INFO     | pyrogram.session.session | PingTask started
+2026-03-18 22:04:59,951 | INFO     | pyrogram.session.session | PingTask stopped
+2026-03-18 22:04:59,951 | INFO     | pyrogram.connection.connection | Disconnected
+2026-03-18 22:04:59,951 | INFO     | pyrogram.session.session | NetworkTask stopped
+2026-03-18 22:04:59,951 | INFO     | pyrogram.session.session | Session stopped
+2026-03-18 22:05:19,587 | INFO     | pyrogram.connection.connection | Connecting...
+2026-03-18 22:05:19,799 | INFO     | pyrogram.connection.connection | Connected! Production DC5 (media) - IPv4
+2026-03-18 22:05:19,799 | INFO     | pyrogram.session.session | NetworkTask started
+2026-03-18 22:05:20,706 | INFO     | pyrogram.session.session | Session initialized: Layer 158
+2026-03-18 22:05:20,706 | INFO     | pyrogram.session.session | Device: CPython 3.11.14 - Pyrogram 2.0.106
+2026-03-18 22:05:20,706 | INFO     | pyrogram.session.session | System: Linux 6.14.11 (en)
+2026-03-18 22:05:20,706 | INFO     | pyrogram.session.session | Session started
+2026-03-18 22:05:20,708 | INFO     | pyrogram.session.session | PingTask started
+2026-03-18 22:05:24,381 | INFO     | pyrogram.session.session | PingTask stopped
+2026-03-18 22:05:24,381 | INFO     | pyrogram.connection.connection | Disconnected
+2026-03-18 22:05:24,382 | INFO     | pyrogram.session.session | NetworkTask stopped
+2026-03-18 22:05:24,382 | INFO     | pyrogram.session.session | Session stopped
+2026-03-18 22:05:26,073 | INFO     | processing.segment_detector | Getting durations...
+2026-03-18 22:05:29,398 | INFO     | processing.segment_detector | V1 duration=128.47s  V2 duration=73.51s
+2026-03-18 22:05:29,398 | INFO     | processing.segment_detector | Stage 1: Visual fingerprinting...
+2026-03-18 22:05:29,398 | INFO     | processing.fingerprint | Extracting frames from v1 (interval=2.0s, dir=./temp/69bb1fe127d8527f847e886e/work/frames_v1)
+2026-03-18 22:05:29,408 | INFO     | processing.fingerprint | Extracting frames from v2 (interval=2.0s, dir=./temp/69bb1fe127d8527f847e886e/work/frames_v2)
+2026-03-18 22:05:32,887 | INFO     | processing.fingerprint | Extracted 37 frames from v2. Building hashes...
+2026-03-18 22:05:32,978 | INFO     | processing.fingerprint | Fingerprint ready: 37 hashes for v2
+2026-03-18 22:05:35,336 | INFO     | processing.fingerprint | Extracted 64 frames from v1. Building hashes...
+2026-03-18 22:05:35,349 | INFO     | processing.fingerprint | Fingerprint ready: 64 hashes for v1
+2026-03-18 22:05:35,353 | INFO     | processing.video_match | Visual matching found 1 matched regions
+2026-03-18 22:05:35,353 | INFO     | processing.segment_detector | Visual matches: 1
+2026-03-18 22:05:35,353 | INFO     | processing.segment_detector | Stage 2: Audio fingerprinting and matching...
+2026-03-18 22:05:35,797 | INFO     | processing.audio_match | Computing MFCC for video 1 audio...
+2026-03-18 22:05:55,097 | INFO     | processing.audio_match | Computing MFCC for video 2 audio... (feat1 shape=(2767, 60))
+2026-03-18 22:05:55,155 | INFO     | processing.audio_match | feat2 shape=(1584, 60)
+2026-03-18 22:05:55,155 | INFO     | processing.audio_match | Sliding window match: chunk=645 frames (30.0s), step=161 frames
+2026-03-18 22:05:55,198 | INFO     | processing.audio_match | Audio match found 1 matched regions
+2026-03-18 22:05:55,198 | INFO     | processing.segment_detector | Audio matches: 1
+2026-03-18 22:05:55,198 | INFO     | processing.segment_detector | Stage 3: Aligning timeline...
+2026-03-18 22:05:55,198 | INFO     | processing.align | Combined 1 visual + 1 audio → 1 merged → 1 filtered regions
+2026-03-18 22:05:55,198 | INFO     | processing.segment_detector | Stage 4: Detecting inserted segments...
+2026-03-18 22:05:55,198 | INFO     | processing.align | Detected 1 inserted segments in Video 1 (duration=128.47s)
+2026-03-18 22:05:55,198 | INFO     | processing.align |   Inserted segment: 72.00 → 128.47
+2026-03-18 22:05:57,915 | INFO     | pyrogram.connection.connection | Connecting...
+2026-03-18 22:05:58,128 | INFO     | pyrogram.connection.connection | Connected! Production DC5 (media) - IPv4
+2026-03-18 22:05:58,128 | INFO     | pyrogram.session.session | NetworkTask started
+2026-03-18 22:05:59,031 | INFO     | pyrogram.session.session | Session initialized: Layer 158
+2026-03-18 22:05:59,032 | INFO     | pyrogram.session.session | Device: CPython 3.11.14 - Pyrogram 2.0.106
+2026-03-18 22:05:59,032 | INFO     | pyrogram.session.session | System: Linux 6.14.11 (en)
+2026-03-18 22:05:59,032 | INFO     | pyrogram.session.session | Session started
+2026-03-18 22:05:59,032 | INFO     | pyrogram.session.session | PingTask started
+2026-03-18 22:06:05,236 | INFO     | bot.handlers | New job 69bb21cc27d8527f847e886f created for user 7054211316
+2026-03-18 22:06:06,633 | INFO     | pyrogram.session.session | PingTask stopped
+2026-03-18 22:06:06,633 | INFO     | pyrogram.connection.connection | Disconnected
+2026-03-18 22:06:06,633 | INFO     | pyrogram.session.session | NetworkTask stopped
+2026-03-18 22:06:06,633 | INFO     | pyrogram.session.session | Session stopped
+2026-03-18 22:06:06,905 | INFO     | pyrogram.connection.connection | Connecting...
+2026-03-18 22:06:07,122 | INFO     | pyrogram.connection.connection | Connected! Production DC5 (media) - IPv4
+2026-03-18 22:06:07,122 | INFO     | pyrogram.session.session | NetworkTask started
+2026-03-18 22:06:08,049 | INFO     | pyrogram.session.session | Session initialized: Layer 158
+2026-03-18 22:06:08,049 | INFO     | pyrogram.session.session | Device: CPython 3.11.14 - Pyrogram 2.0.106
+2026-03-18 22:06:08,049 | INFO     | pyrogram.session.session | System: Linux 6.14.11 (en)
+2026-03-18 22:06:08,049 | INFO     | pyrogram.session.session | Session started
+2026-03-18 22:06:08,050 | INFO     | pyrogram.session.session | PingTask started
+2026-03-18 22:06:14,317 | INFO     | pyrogram.session.session | PingTask stopped
+2026-03-18 22:06:14,317 | INFO     | pyrogram.connection.connection | Disconnected
+2026-03-18 22:06:14,317 | INFO     | pyrogram.session.session | NetworkTask stopped
+2026-03-18 22:06:14,317 | INFO     | pyrogram.session.session | Session stopped
+2026-03-18 22:06:15,737 | INFO     | bot.handlers | Job 69bb1fe127d8527f847e886e completed successfully.
