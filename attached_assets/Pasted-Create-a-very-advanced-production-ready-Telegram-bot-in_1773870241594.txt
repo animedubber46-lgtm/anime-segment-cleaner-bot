@@ -1,0 +1,273 @@
+Create a very advanced, production-ready Telegram bot in Python for Linux VPS deployment that can automatically detect and remove extra intro/outro/added segments from an edited anime video by comparing it with a clean reference video.
+
+MAIN IDEA
+A user sends:
+1. Video 1 = edited anime video that may contain an added intro, added promo, added branded clip, custom opening segment, or extra inserted parts
+2. Video 2 = clean/original reference video of the same episode without those added segments
+
+The bot must automatically analyze both videos, compare their content, identify which portions of Video 1 do NOT match Video 2, remove those unmatched portions from Video 1, and send:
+- the cleaned final video
+- the removed segments separately
+- a processing summary with timestamps
+
+TECH STACK
+- Python 3.11+
+- Pyrogram + TgCrypto
+- MongoDB using MONGO_URI
+- FFmpeg + ffprobe
+- OpenCV
+- librosa or ffmpeg audio fingerprinting
+- numpy
+- python-dotenv
+- asyncio
+- concurrent task queue optimized for VPS
+
+CONFIG / ENVIRONMENT VARIABLES
+The project must use:
+- API_ID
+- API_HASH
+- BOT_TOKEN
+- OWNER_ID
+- MONGO_URI
+- DB_NAME
+- TEMP_DIR
+- MAX_CONCURRENT_TASKS=10
+
+VPS / DEPLOYMENT REQUIREMENTS
+The bot must be designed specifically for deployment on my Linux VPS and optimized for high performance.
+Requirements:
+- run on Ubuntu/Debian VPS
+- support up to 10 simultaneous tasks
+- use asyncio queue / semaphore
+- safe temp file cleanup
+- stable FFmpeg subprocess handling
+- long timeout support for large files
+- save logs for each task
+- production-ready folder structure
+- no GUI
+- bot must be fully deployable using python3 main.py
+
+BOT FLOW
+1. User sends first video
+2. Bot replies:
+   “Now send the clean/original reference video”
+3. User sends second video
+4. Bot starts analysis:
+   - extract video fingerprints from both files
+   - analyze audio similarity + visual keyframes
+   - align the two videos
+   - detect segments in Video 1 that are not present in Video 2
+   - classify unmatched parts as inserted segments
+5. Bot removes unmatched segments from Video 1
+6. Bot returns:
+   - cleaned video
+   - removed segment clips (if more than one, send all or zip them if needed)
+   - summary of removed timestamps like:
+     - removed intro: 00:00:00 - 00:00:28
+     - removed branded clip: 00:11:42 - 00:11:58
+
+IMPORTANT DETECTION LOGIC
+The core requirement is comparison logic, not simple trimming.
+Implement a robust multi-stage matching pipeline:
+
+STAGE 1: VIDEO FINGERPRINTING
+- sample frames at fixed intervals
+- generate perceptual hashes or embeddings
+- compare sequence similarity between the two videos
+
+STAGE 2: AUDIO MATCHING
+- extract audio fingerprints / MFCC / spectrogram-based similarity
+- align common timeline between both videos
+- use audio to strengthen matching when frames are ambiguous
+
+STAGE 3: TIMELINE ALIGNMENT
+- identify matching continuous regions between Video 1 and Video 2
+- identify unmatched regions in Video 1
+- treat unmatched regions as inserted segments
+
+STAGE 4: SEGMENT EXTRACTION
+- export removed segments from Video 1 as separate clips
+- cut Video 1 into matching segments only
+- concatenate matching segments into final clean output
+
+REQUIREMENTS FOR MATCHING
+- tolerate small resolution differences
+- tolerate watermark/logo differences
+- tolerate re-encoding differences
+- tolerate different bitrates
+- tolerate frame timing drift
+- tolerate different audio loudness
+- tolerate slightly different source encodes
+- but still identify clearly inserted intro/outro/extra sections
+
+INPUT SCENARIOS TO SUPPORT
+- extra intro added at beginning
+- extra outro added at end
+- extra short branded clips inserted in middle
+- multiple inserted segments
+- different encode qualities
+- one video with watermark and another without watermark
+- slightly offset versions of same episode
+
+FFMPEG REQUIREMENTS
+Use FFmpeg safely and efficiently for VPS:
+- `-nostdin`
+- `-hide_banner`
+- `-fflags +genpts+igndts`
+- `-err_detect ignore_err`
+- `-ignore_unknown`
+- `-map_metadata -1`
+- `-map_chapters -1`
+- use ffprobe for metadata and duration
+- stable subprocess runner with timeout
+- log stderr to file
+- only fail on real non-zero exit code
+- verify output file exists
+
+PERFORMANCE REQUIREMENTS
+Because this is for my VPS and 10 tasks may run at once:
+- use semaphore with max 10 concurrent tasks
+- efficient sampling, not full heavy brute-force on every frame
+- use keyframe-based comparison first
+- optionally fallback to denser analysis only when needed
+- optimize temp file usage
+- cleanup all temp artifacts after task completion
+- avoid memory explosions on large files
+
+USER EXPERIENCE
+The bot should feel advanced and premium:
+- colorful inline buttons with emojis
+- clear progress updates during analysis
+- example progress messages:
+  - 🔍 Extracting fingerprints...
+  - 🎵 Matching audio timeline...
+  - 🎬 Aligning scenes...
+  - ✂️ Removing inserted parts...
+  - 📤 Uploading result...
+- show percent progress if possible
+- show final summary nicely formatted
+
+MONGODB STORAGE
+Use MongoDB for:
+- user task history
+- processing logs
+- task states
+- cached fingerprints if helpful
+Collections can include:
+- users
+- jobs
+- logs
+- cache
+
+TASK MANAGEMENT
+Implement robust task states:
+- waiting_first_video
+- waiting_second_video
+- analyzing
+- cutting
+- uploading
+- completed
+- failed
+
+If bot restarts, task records should still exist in DB.
+
+FILE STRUCTURE
+Generate a clean professional structure like:
+
+anime_segment_cleaner_bot/
+├── main.py
+├── config.py
+├── db.py
+├── requirements.txt
+├── .env.example
+├── README.md
+├── temp/
+├── logs/
+└── bot/
+    ├── __init__.py
+    ├── handlers.py
+    ├── states.py
+    ├── progress.py
+    └── utils.py
+└── processing/
+    ├── __init__.py
+    ├── ffmpeg_runner.py
+    ├── fingerprint.py
+    ├── audio_match.py
+    ├── video_match.py
+    ├── align.py
+    ├── segment_detector.py
+    ├── cutter.py
+    └── concat.py
+
+FUNCTIONAL REQUIREMENTS
+Generate full working code for:
+- bot startup
+- receiving two videos
+- storing task state in MongoDB
+- downloading files
+- extracting fingerprints
+- matching timelines
+- detecting unmatched segments
+- cutting removed segments
+- generating final cleaned video
+- sending result back to user
+- sending removed segments back to user
+- error handling
+- cleanup
+
+RESULT OUTPUT
+After processing, the bot should send:
+1. final cleaned video
+2. removed clips
+3. detailed text report:
+   - total inserted segments detected
+   - timestamps removed
+   - original duration
+   - final duration
+   - removed duration
+
+OWNER FEATURES
+Add owner/admin-only features:
+- /stats for current jobs and total users
+- /logs for recent failures
+- /broadcast placeholder structure
+- task monitoring
+OWNER_ID must control these
+
+QUEUE / SCALING
+Must support 10 simultaneous tasks.
+Implement:
+- asyncio semaphore
+- job queue
+- status updates
+- timeout protection
+- recovery from subprocess crash
+
+README REQUIREMENTS
+Generate README with:
+- installation steps
+- ffmpeg install on Ubuntu/Debian
+- python venv instructions
+- MongoDB env setup
+- how to run
+- VPS notes
+- concurrency notes
+- troubleshooting
+- required packages
+
+IMPORTANT CODING STYLE
+- full code, not pseudo-code
+- production-ready
+- modular
+- comments where useful
+- no missing imports
+- clean async design
+- directly deployable on my VPS after I fill env values
+
+ALGORITHM NOTE
+Do not use only filename or duration comparison.
+The bot must actually compare the content of both videos and detect mismatched inserted parts.
+
+FINAL OUTPUT
+Generate the complete project code for all files in one response.
