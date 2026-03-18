@@ -1,0 +1,18 @@
+[project]
+name = "repl-nix-workspace"
+version = "0.1.0"
+description = "Add your description here"
+requires-python = ">=3.11"
+dependencies = [
+    "aiofiles==23.2.1",
+    "imagehash==4.3.1",
+    "librosa==0.10.2",
+    "motor==3.3.2",
+    "numpy==1.26.4",
+    "pillow==10.2.0",
+    "pymongo==4.6.1",
+    "pyrogram==2.0.106",
+    "python-dotenv==1.0.1",
+    "soundfile==0.12.1",
+    "tgcrypto==1.2.5",
+]
