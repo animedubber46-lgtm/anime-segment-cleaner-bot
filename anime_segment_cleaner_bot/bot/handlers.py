@@ -45,9 +45,13 @@ def get_semaphore() -> asyncio.Semaphore:
 
 # ── /start ─────────────────────────────────────────────────────────────────────
 
+def _full_name(user) -> str:
+    return f"{user.first_name or ''} {user.last_name or ''}".strip()
+
+
 async def cmd_start(client: Client, message: Message) -> None:
     user = message.from_user
-    await db.upsert_user(user.id, user.username, user.full_name or "")
+    await db.upsert_user(user.id, user.username, _full_name(user))
 
     # Cancel any stuck active job
     existing = await db.get_active_job(user.id)
@@ -155,7 +159,7 @@ async def on_callback(client: Client, callback_query) -> None:
 
 async def on_video(client: Client, message: Message) -> None:
     user = message.from_user
-    await db.upsert_user(user.id, user.username, user.full_name or "")
+    await db.upsert_user(user.id, user.username, _full_name(user))
 
     job = await db.get_active_job(user.id)
     if not job:
